@@ -2,35 +2,70 @@
 One website for a headphone business that imports and sells Sonora headphones.
 
 ## Live demo
-https://zhr-acoustix.vercel.app
-(First load may take about a minute.)
+- Website: https://zhr-acoustix.vercel.app
+- The free backend sleeps when idle, so the first request can take about a minute.
+- Buyers can sign up on the Login page. The demo admin login is shared with the judges separately.
 
-## Run locally (Node 22, MongoDB Atlas)
-    cd backend && npm install && cp .env.example .env   # fill in the values
-    npm run seed      # demo data (deletes old stock, invoices, leads, messages)
+## Who faces the five problems, and why they are critical
+| Problem | Who faces it | Why it is critical |
+|---|---|---|
+| Customers pay late | Owner | Much of the business runs on pay later, so late money delays the next import |
+| Stock runs out | Stock keeper | An empty shelf means a lost sale |
+| Sales do not cover costs | Owner | A price set too low makes a loss on import, delivery and fixed costs |
+| Leads are forgotten | Sales staff | An interested buyer who gets no call buys elsewhere |
+| Complaints are missed | Support staff | An unanswered customer does not come back |
+
+## How the website solves them, with one test each
+| Solution | How to test |
+|---|---|
+| **Cash flow:** invoices with due date, overdue and owed totals, email reminder | Admin > Cash flow: the demo invoice shows Overdue |
+| **Inventory:** orders reduce stock, warning at the reorder level | Admin > Inventory: an item at or below level 5 shows Reorder |
+| **Pricing:** selling price and break-even calculator | Admin > Pricing: cost 9000, delivery 500, fixed 40000, margin 24 gives Tk 12,500 and 14 units |
+| **Leads:** follow-up date for every lead | Admin > Leads: add a lead dated today, it appears under Follow up |
+| **Complaints:** keyword detection and a draft reply | Send "My headphone is broken" on the Contact page, then open Admin > Complaints |
+
+## Stack and tools
+| Tool | Used for |
+|---|---|
+| React, Vite | Buyer website and admin panel |
+| Node.js, Express | API |
+| MongoDB Atlas, Mongoose | Database |
+| JWT, bcrypt | Login and password hashing |
+| Google Sign-In | Optional login, shown only when a Google Client ID is set |
+| Vercel, Render | Hosting the frontend and backend |
+
+**AI use:** Claude helped write the code and this README, widened the home page image and removed the background of the login photo. The website itself does not call an AI model. Complaints are found with keyword rules and replies come from templates.
+
+## Run locally (Node 22 or newer)
+    cd backend
+    npm install
+    cp .env.example .env      # fill in the values (Windows: copy)
+    npm run seed              # demo data, deletes old stock, invoices, leads and messages
     npm run dev
-    cd ../frontend && npm install && cp .env.example .env && npm run dev
+
+In a second terminal:
+
+    cd frontend
+    npm install
+    cp .env.example .env
+    npm run dev               # http://localhost:5173
 
 ## Deploy
-- Backend on Render: root directory `backend`, build `npm install`, start `npm start`, add the values of .env.example.
-- Frontend on Vercel or Netlify: root directory `frontend`, build `npm run build`, output `dist`, add VITE_API_URL and VITE_GOOGLE_CLIENT_ID.
-- Set FRONTEND_URL on Render to the frontend address, and add that address to the Google client's JavaScript origins.
-The free backend sleeps when idle, so the first request can take about a minute.
-
-## Five problems
-| Who and why it matters | Solution | Test example |
-|---|---|---|
-| Owner: late pay-later money blocks the next import | Invoices, overdue and owed totals | The demo invoice shows Overdue |
-| Stock keeper: empty stock loses sales | Orders reduce stock, reorder warning | Sonora Air (3, level 5) is listed |
-| Owner: a low price makes a loss | Price and break-even calculator | 9000 + 500, margin 24, fixed 40000: price 12500, 14 units |
-| Sales: a forgotten lead is a lost sale | Leads with follow-up date | The demo lead shows Follow up |
-| Support: a missed complaint loses a customer | Keyword detection and draft reply | Send "broken headphone" on Contact |
-
-## Stack and AI
-React, Vite, Express, MongoDB (Mongoose), JWT, bcrypt, Google Sign-In. Claude (AI) helped write the code and README and made the background removal. The site itself uses keyword rules, not an AI model.
+- **Render (backend):** root directory `backend`, build `npm install`, start `npm start`. Add the values from `.env.example`.
+- **Vercel (frontend):** root directory `frontend`, add `VITE_API_URL` with the Render address.
+- Set `FRONTEND_URL` on Render to the Vercel address, without a `/` at the end.
 
 ## Credits
-Product photos: Unsplash. Fonts: Google Fonts. Model photos: supplied by the team (add their source here).
+- Product photos: Unsplash. Some show headphones from other brands and are used only as demo pictures.
+- Model photos: not created by this team, except as edited above. They are used only for this demo.
+- Fonts: Google Fonts.
+- Product names, prices and reviews are demo content.
 
-## Limitations and next
-Online payment is not connected. Pricing inputs stay in the browser. Reminders and replies open in the user's email app. Next: bKash, email sending, size and colour stock.
+## Limitations
+- Online payment (bKash, Nagad, card) is not connected.
+- Cart, saved items and pricing inputs stay in the browser.
+- Reminders and replies open in the user's email app and are not sent by the website.
+- Keyword detection can miss a complaint.
+
+## What we would build next
+bKash payment, automatic reminder emails, AI reply drafting and stock by colour.
