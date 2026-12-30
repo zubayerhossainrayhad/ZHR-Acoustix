@@ -1,0 +1,225 @@
+/* palette: plum ink, warm cream, peach neon with its complement teal */
+:root {
+  --ink: #1c1220;
+  --cream: #fbf4ee;
+  --peach: #ff9e7a;
+  --teal: #6fe3d1;
+  --peach-glow: 0 0 8px #ff9e7a99, 0 0 24px #ff9e7a59;
+}
+body {
+  background: var(--cream);
+  color: var(--ink);
+}
+::selection {
+  background: var(--peach);
+}
+.logo {
+  text-shadow: 0 0 14px #ff9e7a;
+}
+.links a {
+  position: relative;
+}
+.links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: var(--peach);
+  box-shadow: var(--peach-glow);
+  transition: width 0.3s;
+}
+.links a:hover::after {
+  width: 100%;
+}
+.hero {
+  background: radial-gradient(circle at 80% 48%, #ffc4a6 0, #ffe3d3 18%, transparent 38%),
+    radial-gradient(circle at 45% 90%, #c9f3ec, transparent 35%), var(--cream);
+}
+.hero > img {
+  mix-blend-mode: multiply;
+}
+.hero-text h1 {
+  background: linear-gradient(100deg, var(--ink) 35%, #b4506a, #e9704a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.1em;
+}
+.glass {
+  background: #ffffffb3;
+  box-shadow: 0 0 30px #ff9e7a66;
+}
+.marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  background: var(--ink);
+  color: var(--peach);
+  padding: 0.9rem 0;
+  text-shadow: var(--peach-glow);
+}
+.marquee div {
+  display: inline-block;
+  animation: marquee 28s linear infinite;
+}
+.marquee span {
+  margin-right: 3rem;
+  font:
+    1.3rem 'Instrument Serif',
+    serif;
+}
+.marquee span:nth-child(even) {
+  color: var(--teal);
+  text-shadow: 0 0 12px #6fe3d199;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.features {
+  background: var(--ink);
+  color: var(--cream);
+  border-top: 1px solid #ff9e7a40;
+}
+.features span {
+  color: var(--teal);
+  text-shadow: 0 0 12px var(--teal);
+}
+.soft {
+  background: radial-gradient(600px 400px at 0 0, #ff9e7a2e, transparent 70%),
+    radial-gradient(600px 400px at 100% 100%, #6fe3d126, transparent 70%), var(--ink);
+  color: var(--cream);
+}
+.soft small {
+  color: var(--teal);
+}
+.card {
+  background: linear-gradient(170deg, #fff, #ffe9dd);
+  border: 1px solid #ff9e7a40;
+}
+.card:hover {
+  background: #fff;
+  border-color: var(--peach);
+  box-shadow: 0 0 26px #ff9e7a80;
+}
+.card img {
+  box-shadow: 0 10px 26px #1c122024;
+}
+.price {
+  background: var(--ink);
+  color: var(--cream);
+}
+.price:hover {
+  box-shadow: var(--peach-glow);
+}
+.heart {
+  color: #d4556a;
+}
+.tile {
+  border: 1px solid #ffffff24;
+}
+.tile:hover {
+  box-shadow: 0 0 28px #6fe3d199;
+}
+.tile span {
+  background: #1c1220d9;
+}
+.tile:hover span {
+  background: var(--ink);
+  color: var(--peach);
+}
+.dark-btn {
+  background: var(--ink);
+  color: var(--cream);
+}
+.dark-btn:hover {
+  background: var(--peach);
+  color: var(--ink);
+  box-shadow: var(--peach-glow);
+}
+.soft .dark-btn,
+footer .dark-btn {
+  background: var(--peach);
+  color: var(--ink);
+}
+.chips button.on {
+  background: var(--ink);
+  color: var(--peach);
+  box-shadow: var(--peach-glow);
+  border-color: var(--peach);
+}
+.line-btn:hover,
+.pay .on {
+  background: var(--ink);
+  border-color: var(--peach);
+  box-shadow: var(--peach-glow);
+}
+blockquote {
+  background: #fff;
+  border: 1px solid #ff9e7a4d;
+  color: #c9603c;
+  transition: 0.3s;
+}
+blockquote p {
+  color: var(--ink);
+}
+blockquote:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 24px #ff9e7a66;
+}
+.value,
+.value:hover {
+  background: #ffffff0f;
+  color: var(--cream);
+  border: 1px solid #ffffff1f;
+}
+.value:hover {
+  border-color: var(--peach);
+  box-shadow: 0 0 24px #ff9e7a80;
+}
+.value b {
+  color: var(--peach);
+}
+.soft input {
+  background: #ffffff14;
+  color: var(--cream);
+  border-color: #ffffff33;
+}
+.info > div,
+.contact-card,
+.summary {
+  background: #fff;
+  box-shadow: 0 0 30px #ff9e7a33;
+}
+.zoom {
+  box-shadow: 0 0 36px #ff9e7a59;
+}
+.drawer {
+  background: var(--cream);
+  border-left: 2px solid var(--peach);
+  box-shadow: 0 0 40px #ff9e7a80;
+}
+:is(input, select, textarea):focus {
+  border-color: var(--peach);
+  box-shadow: 0 0 14px #ff9e7a80;
+}
+.cta {
+  background: linear-gradient(120deg, var(--ink), #6b2f4a);
+  box-shadow: 0 0 36px #ff9e7a59;
+}
+footer {
+  background: var(--ink);
+  color: var(--cream);
+  border-top: 2px solid var(--peach);
+  box-shadow: 0 -6px 30px #ff9e7a59;
+}
+footer h2 {
+  text-shadow: 0 0 18px var(--peach);
+}
+@media (max-width: 900px) {
+  .hero > img {
+    object-position: right top;
+  }
+}

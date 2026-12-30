@@ -1,0 +1,137 @@
+/* login */
+.uf-login {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  min-height: 100vh;
+}
+.uf-art {
+  position: relative;
+  overflow: hidden;
+  margin: 1rem;
+  border-radius: 40px;
+  min-height: 560px;
+  padding: 2rem;
+  background: linear-gradient(165deg, #f6f3f0, #e4d5ca 55%, #8a5a44);
+}
+.uf-art h2 {
+  font-size: clamp(2.2rem, 4vw, 3.6rem);
+  margin-top: 1.5rem;
+  position: relative;
+  z-index: 2;
+}
+.uf-brand {
+  font:
+    1.6rem 'Instrument Serif',
+    serif;
+}
+.uf-art img {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: 76%;
+  max-width: none;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 20px 30px #24181540);
+  animation: fade 1.2s both;
+}
+.uf-ring {
+  position: absolute;
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  left: 18%;
+  bottom: 12%;
+  background: #fff;
+  opacity: 0.45;
+}
+.uf-chip {
+  position: absolute;
+  z-index: 2;
+  background: #fffaf6e0;
+  border-radius: 40px;
+  padding: 0.7rem 1.1rem;
+  box-shadow: 0 10px 26px #2418152e;
+  animation: float 4s ease-in-out infinite;
+}
+.uf-chip.one {
+  left: 6%;
+  bottom: 36%;
+}
+.uf-chip.two {
+  right: 6%;
+  bottom: 14%;
+  animation-delay: -2s;
+}
+@keyframes float {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+.uf-side {
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+}
+.uf-form {
+  width: min(400px, 100%);
+  display: grid;
+  gap: 0.6rem;
+  animation: rise 0.7s both;
+}
+.uf-form h1 {
+  font-size: 3.2rem;
+}
+.uf-form > a {
+  text-align: center;
+}
+.uf-form input {
+  background: #fff;
+  border-color: #ccc;
+  border-radius: 16px;
+}
+.uf-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #f6f3f0;
+  border-radius: 40px;
+  padding: 4px;
+  margin: 0.6rem 0;
+}
+.uf-tabs button {
+  border-radius: 40px;
+  padding: 0.6rem;
+  transition: 0.3s;
+}
+.uf-tabs .on {
+  background: #fff;
+  box-shadow: 0 4px 14px #2418151f;
+}
+.uf-show {
+  justify-self: end;
+  color: #8a5a44;
+}
+.uf-login .dark-btn {
+  background: #111;
+  border-radius: 40px;
+  text-align: center;
+  padding: 0.9rem;
+}
+.uf-login .dark-btn:hover {
+  background: #8a5a44;
+}
+@media (max-width: 800px) {
+  .uf-login {
+    grid-template-columns: 1fr;
+  }
+  .uf-art {
+    min-height: 440px;
+  }
+  .uf-art h2 {
+    font-size: 1.8rem;
+    margin-top: 0.5rem;
+  }
+  .uf-art img {
+    height: 72%;
+  }
+}
+

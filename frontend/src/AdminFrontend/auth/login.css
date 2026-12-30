@@ -1,0 +1,96 @@
+.af-login.zl {
+  background: radial-gradient(600px 500px at 20% 60%, #ff9e7a40, transparent 70%),
+    radial-gradient(500px 420px at 90% 10%, #6fe3d12e, transparent 70%), #1c1220;
+  color: #fbf4ee;
+  overflow: hidden;
+}
+.zl-art {
+  position: relative;
+  min-height: 100vh;
+  padding: 3rem;
+}
+.zl-art h1 {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  text-shadow:
+    0 0 12px #ff9e7acc,
+    0 0 40px #ff9e7a80;
+}
+.zl-art p {
+  position: relative;
+  z-index: 2;
+  color: #6fe3d1;
+}
+.zl-art img {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-42%);
+  height: 88%;
+  max-width: none;
+  filter: drop-shadow(0 0 18px #ff9e7a73);
+  animation: zl-in 1s both;
+}
+.zl-ring {
+  position: absolute;
+  left: 50%;
+  bottom: 24%;
+  width: min(420px, 80%);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  border: 2px solid #6fe3d1;
+  box-shadow:
+    0 0 30px #6fe3d199,
+    inset 0 0 40px #6fe3d14d;
+  animation: zl-glow 3s ease-in-out infinite;
+}
+.zl .af-form {
+  padding: 2.2rem;
+  border-radius: 34px;
+  background: #ffffff0d;
+  border: 1px solid #ff9e7a55;
+  box-shadow: 0 0 40px #ff9e7a26;
+  backdrop-filter: blur(14px);
+}
+.zl input {
+  background: #00000040;
+  border-color: #ffffff30;
+  color: #fbf4ee;
+}
+.zl input:focus {
+  border-color: #6fe3d1;
+  box-shadow: 0 0 14px #6fe3d180;
+}
+.zl .af-btn {
+  background: linear-gradient(90deg, #ff9e7a, #ffc9a3);
+  color: #1c1220;
+  font-weight: 600;
+  box-shadow: 0 0 18px #ff9e7a80;
+}
+@keyframes zl-in {
+  from {
+    opacity: 0;
+    transform: translate(-42%, 40px);
+  }
+}
+@keyframes zl-glow {
+  50% {
+    box-shadow:
+      0 0 60px #6fe3d1cc,
+      inset 0 0 60px #6fe3d166;
+  }
+}
+@media (max-width: 700px) {
+  .zl-art {
+    min-height: 62vh;
+    padding: 1.5rem;
+  }
+  .zl-art img {
+    height: 76%;
+  }
+  .zl .af-form {
+    margin: 1.5rem 0;
+  }
+}
