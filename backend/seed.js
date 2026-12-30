@@ -2,6 +2,8 @@
 import mongoose from 'mongoose';
 import { readFileSync } from 'node:fs';
 import { Invoice, Stock, Lead, Message } from './models.js';
+import dns from 'node:dns';
+dns.setServers(['8.8.8.8', '1.1.1.1']);
 
 const products = JSON.parse(readFileSync(new URL('./products.json', import.meta.url)));
 const day = (n) => new Date(Date.now() + n * 864e5).toLocaleDateString('en-CA');

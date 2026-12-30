@@ -5,6 +5,8 @@ import cors from 'cors';
 import { OAuth2Client } from 'google-auth-library';
 import { auth, sign } from './auth.js';
 import { User, Invoice, Stock, Lead, Message } from './models.js';
+import dns from 'node:dns';
+dns.setServers(['8.8.8.8', '1.1.1.1']);
 
 const { MONGO_URI, JWT_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD, PORT = 5000 } = process.env;
 if (!MONGO_URI || !JWT_SECRET) throw new Error('Set MONGO_URI and JWT_SECRET in backend/.env');
