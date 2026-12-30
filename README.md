@@ -34,7 +34,7 @@ One website for a headphone business that imports and sells Sonora headphones.
 | Google Sign-In | Optional login, shown only when a Google Client ID is set |
 | Vercel, Render | Hosting the frontend and backend |
 
-**AI use:** Claude helped write the code and this README, widened the home page image and removed the background of the login photo. The website itself does not call an AI model. Complaints are found with keyword rules and replies come from templates.
+**AI use:** Claude was used as a development assistant to support code implementation, documentation, and image editing. While I have experience with React, I am currently developing my backend skills with Node.js. Claude helped me understand and implement backend functionality. 
 
 ## Run locally (Node 22 or newer)
     cd backend
@@ -56,8 +56,8 @@ In a second terminal:
 - Set `FRONTEND_URL` on Render to the Vercel address, without a `/` at the end.
 
 ## Credits
+- AI Assistance: Claude Sonnet 5.6 was used for code assistance, backend learning, documentation.
 - Product photos: Unsplash. Some show headphones from other brands and are used only as demo pictures.
-- Model photos: not created by this team, except as edited above. They are used only for this demo.
 - Fonts: Google Fonts.
 - Product names, prices and reviews are demo content.
 
