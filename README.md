@@ -1,6 +1,10 @@
 # ZHR Acoustix
 One website for a headphone business that imports and sells Sonora headphones.
 
+## Live demo
+https://zhr-acoustix.vercel.app
+(First load may take about a minute.)
+
 ## Run locally (Node 22, MongoDB Atlas)
     cd backend && npm install && cp .env.example .env   # fill in the values
     npm run seed      # demo data (deletes old stock, invoices, leads, messages)
