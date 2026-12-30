@@ -1,0 +1,134 @@
+/* Mobile and tablet fixes. Import this file last. */
+
+/* ---------- Buyer ---------- */
+@media (max-width: 900px) {
+  /* the model stands at the right edge of the wide photo, so show that side */
+  .hero > img {
+    height: min(138vw, 70vh);
+    object-fit: cover;
+    object-position: right top;
+  }
+  .hero {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    overflow-x: hidden;
+  }
+  nav {
+    position: relative;
+    grid-template-columns: 40px 1fr 40px;
+    row-gap: 0.6rem;
+    padding: 0.8rem 1rem;
+    background: #fff;
+  }
+  .menu-btn {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .logo {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    font-size: 1.4rem;
+  }
+  .actions {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: stretch;
+    justify-content: space-around;
+    border-top: 1px solid #eee;
+    padding-top: 0.5rem;
+    font-size: 0.8rem;
+  }
+  .page {
+    padding-top: 0;
+  }
+  .head {
+    flex-wrap: wrap;
+  }
+  .line {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+}
+
+/* ---------- Admin ---------- */
+@media (max-width: 800px) {
+  .af {
+    padding: 0.8rem;
+    overflow-x: hidden;
+  }
+  .af * {
+    min-width: 0;
+  }
+  .af .af-pills {
+    order: 3;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    overflow: visible;
+  }
+  .af .af-pills a {
+    padding: 0.6rem 0.3rem;
+    text-align: center;
+    font-size: 0.8rem;
+  }
+  .af .af-user {
+    margin-left: auto;
+  }
+  .af .af-user > * {
+    padding: 0.55rem 0.8rem;
+    font-size: 0.8rem;
+  }
+  .af .af-head,
+  .af .af-bento,
+  .af .af-side,
+  .af .af-three,
+  .af .af-inbox,
+  .af .af-two,
+  .af .af-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+  .af .af-side {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .af .af-box,
+  .af .af-card {
+    border-radius: 22px;
+    padding: 1rem;
+  }
+  .af .af-bars small {
+    font-size: 0.65rem;
+  }
+  .af .af-bubbles > div {
+    width: calc(var(--s) * 0.75);
+    height: calc(var(--s) * 0.75);
+  }
+
+  /* table rows become cards */
+  .af table,
+  .af tbody,
+  .af tr,
+  .af td {
+    display: block;
+    width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .af thead {
+    display: none;
+  }
+  .af tr {
+    border-bottom: 1px solid #4a3b32;
+    padding: 0.7rem 0;
+  }
+  .af td {
+    border: 0;
+    padding: 0.2rem 0;
+  }
+}
