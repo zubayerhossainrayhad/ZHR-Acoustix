@@ -2,10 +2,11 @@ import express from 'express';
 import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
 import cors from 'cors';
+import dns from 'node:dns';
 import { OAuth2Client } from 'google-auth-library';
 import { auth, sign } from './auth.js';
 import { User, Invoice, Stock, Lead, Message } from './models.js';
-import dns from 'node:dns';
+
 dns.setServers(['8.8.8.8', '1.1.1.1']);
 
 const { MONGO_URI, JWT_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD, PORT = 5000 } = process.env;
@@ -108,6 +109,38 @@ app.put('/api/invoices/:id/paid', auth(true), async (req, res) => {
   res.json({});
 });
 
+// AI reply for complaints (Gemini). Only the message text is sent to Google.
+app.post('/api/ai-reply', auth(true), async (req, res) => {
+  const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+  const response = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': process.env.GEMINI_API_KEY || '',
+      },
+      body: JSON.stringify({
+        systemInstruction: {
+          parts: [
+            {
+              text: 'You write short, polite replies for ZHR Acoustix, a headphone shop. Reply in the language of the customer. Do not promise refunds or dates. Return only the reply.',
+            },
+          ],
+        },
+        contents: [{ parts: [{ text: String(req.body.text).slice(0, 2000) }] }],
+      }),
+    },
+  );
+  const data = await response.json();
+  const text = data.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('');
+  if (!text) {
+    console.error(data.error?.message);
+    return res.status(502).json({ message: 'AI reply failed. Use the draft reply.' });
+  }
+  res.json({ reply: text });
+});
+
 // Admin lists: stock, leads, messages
 for (const [path, Model] of Object.entries({ stock: Stock, leads: Lead, messages: Message })) {
   app.get(`/api/${path}`, auth(true), async (req, res) =>
@@ -124,14 +157,3 @@ for (const [path, Model] of Object.entries({ stock: Stock, leads: Lead, messages
 }
 
 app.use((err, req, res, next) =>
-  res.status(400).json({ message: 'Request failed. Check the values.' }),
-);
-
-await mongoose.connect(MONGO_URI);
-if (ADMIN_EMAIL && ADMIN_PASSWORD)
-  await User.updateOne(
-    { email: ADMIN_EMAIL.toLowerCase() },
-    { name: 'Admin', admin: true, password: await bcrypt.hash(ADMIN_PASSWORD, 10) },
-    { upsert: true },
-  );
-app.listen(PORT, () => console.log('API running on port ' + PORT));

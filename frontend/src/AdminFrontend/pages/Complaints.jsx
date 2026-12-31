@@ -1,7 +1,9 @@
+import { useState } from 'react';
 import PageHead from '../components/PageHead.jsx';
 import Donut from '../components/Donut.jsx';
 import { useRemote } from '../data/store.js';
 import { analyse } from '../data/complaints.js';
+import { api } from '../../data/api.js';
 
 const kinds = [
   'Damaged product',
@@ -13,7 +15,9 @@ const kinds = [
 
 export default function Complaints() {
   const [list, setList] = useRemote('messages');
+  const [busy, setBusy] = useState(null);
   const change = (id, patch) => setList(list.map((m) => (m.id === id ? { ...m, ...patch } : m)));
+
   const add = (e) => {
     e.preventDefault();
     setList([
@@ -22,6 +26,18 @@ export default function Complaints() {
     ]);
     e.target.reset();
   };
+
+  const aiReply = async (m) => {
+    setBusy(m.id);
+    try {
+      const data = await api('/ai-reply', 'POST', { text: m.text });
+      change(m.id, { reply: data.reply });
+    } catch (error) {
+      alert(error.message);
+    }
+    setBusy(null);
+  };
+
   const found = list.filter((m) => analyse(m).type);
   const open = found.filter((m) => !m.done);
   const solved = found.length ? Math.round(((found.length - open.length) / found.length) * 100) : 0;
@@ -80,6 +96,9 @@ export default function Complaints() {
                 >
                   Send by email
                 </a>
+                <button className="af-chip" disabled={busy !== null} onClick={() => aiReply(m)}>
+                  {busy === m.id ? 'Writing…' : 'AI reply'}
+                </button>
                 <button className="af-chip" onClick={() => navigator.clipboard.writeText(reply)}>
                   Copy
                 </button>
