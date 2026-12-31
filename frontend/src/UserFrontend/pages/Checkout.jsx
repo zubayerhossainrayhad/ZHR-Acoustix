@@ -4,10 +4,13 @@ import { useStore } from '../context/StoreContext.jsx';
 import { api } from '../../data/api.js';
 import { products, tk } from '../../data/products.js';
 
+const methods = ['Pay later', 'Cash on delivery'];
+const upcoming = ['bKash', 'Nagad', 'Card'];
+
 export default function Checkout() {
   const [params] = useSearchParams();
   const { items, clear, user } = useStore();
-  const [method, setMethod] = useState('Cash on delivery');
+  const [method, setMethod] = useState('Pay later');
   const [days, setDays] = useState(7);
   const [invoice, setInvoice] = useState(null);
   const [error, setError] = useState('');
@@ -58,9 +61,10 @@ export default function Checkout() {
           Address
           <textarea rows="3" required />
         </label>
+
         <h3>Payment method</h3>
         <div className="pay">
-          {['Cash on delivery', 'bKash', 'Nagad', 'Card', 'Pay later'].map((m) => (
+          {methods.map((m) => (
             <button
               type="button"
               key={m}
@@ -70,7 +74,16 @@ export default function Checkout() {
               {m}
             </button>
           ))}
+          {upcoming.map((m) => (
+            <button type="button" key={m} className="line-btn" disabled>
+              {m} · Coming soon
+            </button>
+          ))}
         </div>
+        <p>
+          <small>Online payment is not yet available on this site.</small>
+        </p>
+
         {method === 'Pay later' && (
           <label>
             Pay within
@@ -93,6 +106,7 @@ export default function Checkout() {
           Place order
         </button>
       </form>
+
       <aside className="summary">
         <h3>Summary</h3>
         {list.map((p) => (
