@@ -4,7 +4,8 @@ One website for a headphone business that imports and sells Sonora headphones.
 ## Live demo
 - Website: https://zhr-acoustix.vercel.app
 - The free backend sleeps when idle, so the first request can take about a minute.
-- Buyers can sign up on the Login page. The demo admin login is shared with the judges separately.
+- Customers can create an account or log in through the Login page.
+- Admin login credentials are provided below.
 
 ## Admin Login
 | Field | Value |
@@ -28,7 +29,7 @@ One website for a headphone business that imports and sells Sonora headphones.
 | **Inventory:** orders reduce stock, warning at the reorder level | Admin > Inventory: an item at or below level 5 shows Reorder |
 | **Pricing:** selling price and break-even calculator | Admin > Pricing: cost 9000, delivery 500, fixed 40000, margin 24 gives Tk 12,500 and 14 units |
 | **Leads:** follow-up date for every lead | Admin > Leads: add a lead dated today, it appears under Follow up |
-| **Complaints:** keyword detection and a draft reply | Send "My headphone is broken" on the Contact page, then open Admin > Complaints |
+| **Complaints:** Use Gemini AI to generate AI-powered complaint reply drafts. | Send "My headphone is broken" on the Contact page, then open Admin > Complaints and test the AI reply feature. |
 
 ## Stack and tools
 | Tool | Used for |
@@ -37,7 +38,7 @@ One website for a headphone business that imports and sells Sonora headphones.
 | Node.js, Express | API |
 | MongoDB Atlas, Mongoose | Database |
 | JWT, bcrypt | Login and password hashing |
-| Google Sign-In | Optional login, shown only when a Google Client ID is set |
+| Google Sign-In | Allows customers to sign in or register using their Google account.|
 | Vercel, Render | Hosting the frontend and backend |
 
 **AI use:** Claude was used as a development assistant to support code implementation, documentation, and image editing. While I have experience with React, I am currently developing my backend skills with Node.js. Claude helped me understand and implement backend functionality. 
