@@ -157,3 +157,14 @@ for (const [path, Model] of Object.entries({ stock: Stock, leads: Lead, messages
 }
 
 app.use((err, req, res, next) =>
+  res.status(400).json({ message: 'Request failed. Check the values.' }),
+);
+
+await mongoose.connect(MONGO_URI);
+if (ADMIN_EMAIL && ADMIN_PASSWORD)
+  await User.updateOne(
+    { email: ADMIN_EMAIL.toLowerCase() },
+    { name: 'Admin', admin: true, password: await bcrypt.hash(ADMIN_PASSWORD, 10) },
+    { upsert: true },
+  );
+app.listen(PORT, () => console.log('API running on port ' + PORT));
