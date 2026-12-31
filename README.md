@@ -3,9 +3,7 @@ One website for a headphone business that imports and sells Sonora headphones.
 
 ## Live demo
 - Website: https://zhr-acoustix.vercel.app
-<p style="color: red;">
-  The free backend sleeps when idle, so the first request can take about a minute.
-</p>
+- The free backend sleeps when idle, so the first request can take about a minute.
 - Buyers can sign up on the Login page. The demo admin login is shared with the judges separately.
 
 ## Admin Login
