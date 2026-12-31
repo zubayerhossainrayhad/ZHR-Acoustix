@@ -2,7 +2,6 @@
 
 /* ---------- Buyer ---------- */
 @media (max-width: 900px) {
-  /* the model stands at the right edge of the wide photo, so show that side */
   .hero > img {
     height: min(138vw, 70vh);
     object-fit: cover;
@@ -55,7 +54,7 @@
   }
 }
 
-/* ---------- Admin ---------- */
+/* ---------- Admin: mobile only ---------- */
 @media (max-width: 800px) {
   .af {
     padding: 0.8rem;
@@ -91,12 +90,35 @@
   .af .af-two,
   .af .af-row {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.6rem;
   }
   .af .af-side {
     grid-column: auto;
     grid-row: auto;
   }
+
+  /* space between cards */
+  .af .af-head,
+  .af .af-bento,
+  .af .af-side,
+  .af .af-grid,
+  .af .af-three,
+  .af .af-inbox,
+  .af .af-inbox > div,
+  .af .af-two,
+  .af .af-row,
+  .af .af-products {
+    gap: 1.1rem;
+  }
+  .af .af-three,
+  .af .af-grid,
+  .af .af-row.af-box,
+  .af .af-card {
+    margin-bottom: 1.1rem;
+  }
+  .af .af-grid .af-card {
+    margin-bottom: 0;
+  }
+
   .af .af-box,
   .af .af-card {
     border-radius: 22px;
