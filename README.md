@@ -3,8 +3,16 @@ One website for a headphone business that imports and sells Sonora headphones.
 
 ## Live demo
 - Website: https://zhr-acoustix.vercel.app
-- The free backend sleeps when idle, so the first request can take about a minute.
+<p style="color: red;">
+  The free backend sleeps when idle, so the first request can take about a minute.
+</p>
 - Buyers can sign up on the Login page. The demo admin login is shared with the judges separately.
+
+## Admin Login
+| Field | Value |
+|---|---|
+| Email | `admin@zhr.test` |
+| Password | `zubayerhossainrayhad000@` |
 
 ## Who faces the five problems, and why they are critical
 | Problem | Who faces it | Why it is critical |
@@ -65,7 +73,7 @@ In a second terminal:
 - Online payment (bKash, Nagad, card) is not connected.
 - Cart, saved items and pricing inputs stay in the browser.
 - Reminders and replies open in the user's email app and are not sent by the website.
-- Keyword detection can miss a complaint.
 
 ## What we would build next
-bKash payment, automatic reminder emails, AI reply drafting and stock by colour.
+- Integrate online payments through bKash, Nagad and cards.
+- AI-powered NID verification to verify customer identity and reduce fake registrations.
